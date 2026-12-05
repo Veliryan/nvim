@@ -14,6 +14,7 @@ require("plugins.quality-of-life")
 require("plugins.telescope")
 require("plugins.snippets")
 require("plugins.treesitter")
+require("plugins.runner")
 
 --[[
 --	LSP Configuration

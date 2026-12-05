@@ -1,39 +1,15 @@
 --[[
---	LuaSnip
+--	Snippy
 --]]
-vim.pack.add({ "https://github.com/L3MON4D3/LuaSnip" })
-local ls = require("luasnip")
-local s = ls.snippet
-local t = ls.text_node
-local i = ls.insert_node
+vim.pack.add({ "https://github.com/dcampos/nvim-snippy" })
+local map = vim.keymap.set
 
-vim.keymap.set({ "i" }, "<M-P>", function()
-	ls.expand()
-end, { silent = true })
-vim.keymap.set({ "i", "s" }, "<M-L>", function()
-	ls.jump(1)
-end, { silent = true })
-vim.keymap.set({ "i", "s" }, "<M-H>", function()
-	ls.jump(-1)
-end, { silent = true })
+map({ "i", "s" }, "<Tab>", function()
+	return require("snippy").can_expand_or_advance() and "<Plug>(snippy-expand-or-advance)" or "<Tab>"
+end, { expr = true })
+map({ "i", "s" }, "<S-Tab>", function()
+	return require("snippy").can_jump(-1) and "<Plug>(snippy-previous)" or "<S-Tab>"
+end, { expr = true })
+map("x", "<Tab>", "<Plug>(snippy-cut-text)")
 
-vim.keymap.set({ "i", "s" }, "<M-E>", function()
-	if ls.choice_active() then
-		ls.change_choice(1)
-	end
-end, { silent = true })
-
-ls.add_snippets("lua", {
-	s("pack", {
-		t({ "vim.pack.add {", "	" }),
-		i(1),
-		t({ "", "}" }),
-	}),
-	s("github", {
-		t('"https://github.com/'),
-		i(1),
-		t("/"),
-		i(2),
-		t('",'),
-	}),
-})
+require("snippy").setup({})

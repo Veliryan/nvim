@@ -37,7 +37,9 @@ local lsp_ensure_installed = {
 	"yamlls",
 }
 
-require("mason-tool-installer").setup({ ensure_installed = lsp_ensure_installed })
+require("mason-tool-installer").setup({
+	ensure_installed = lsp_ensure_installed,
+})
 
 for _, lsp in ipairs(lsp_ensure_installed) do
 	-- vim.lsp.config(lsp)

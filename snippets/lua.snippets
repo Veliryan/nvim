@@ -1,0 +1,14 @@
+snippet github
+	"https://github.com/${1:user}/${2:repository}",
+snippet pack
+	vim.pack.add{
+		${1:github}
+	}
+snippet req
+	require({${1:package}})
+snippet --
+	--[[
+	--	${1:Section}
+	--]]
+snippet key
+	vim.keymap.set({"${1:mode}"}, "${2:key}", "${3:action}", { desc = "${4:description}" })
