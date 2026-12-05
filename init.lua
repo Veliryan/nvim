@@ -12,6 +12,8 @@ require("configuration.vimpack")
 --]]
 require("plugins.quality-of-life")
 require("plugins.telescope")
+require("plugins.snippets")
+require("plugins.treesitter")
 
 --[[
 --	LSP Configuration
