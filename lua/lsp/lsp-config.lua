@@ -1,8 +1,7 @@
 --[[
 --	LSP Prerequisit
 --]]
-vim.pack.add { "https://github.com/neovim/nvim-lspconfig" }
-
+vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
 --[[
 --	LSP Server Configuration
@@ -10,42 +9,40 @@ vim.pack.add { "https://github.com/neovim/nvim-lspconfig" }
 --]]
 local servers = {}
 
-table.insert(servers, "lua_ls")
-vim.lsp.config("lua_ls", {
-	cmd = { "lua-language-server" },
-	filetypes = { "lua" },
-})
-
-table.insert(servers, "clangd")
-vim.lsp.config("clangd", {
-	cmd = {"clangd"},
-	filetypes = { "c", "cpp" }
-})
-
+-- table.insert(servers, "lua_ls")
+-- vim.lsp.config("lua_ls", {
+-- 	cmd = { "lua-language-server" },
+-- 	filetypes = { "lua" },
+-- })
 
 --[[
 --	LSP Server Mason
 --]]
-vim.pack.add {
+vim.pack.add({
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/mason-org/mason-lspconfig.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
-}
+})
 
 require("mason").setup()
-require("mason-lspconfig").setup({automatic_enable = false})
+require("mason-lspconfig").setup({ automatic_enable = false })
 
 local lsp_ensure_installed = {
-
+	"clangd",
+	"lua_ls",
+	"bashls",
+	"ts_ls",
+	"jdtls",
+	"taplo",
+	"yamlls",
 }
 
-require("mason-tool-installer").setup({ensure_installed = lsp_ensure_installed})
+require("mason-tool-installer").setup({ ensure_installed = lsp_ensure_installed })
 
 for _, lsp in ipairs(lsp_ensure_installed) do
-	vim.lsp.config(lsp)
+	-- vim.lsp.config(lsp)
 	vim.lsp.enable(lsp)
 end
-
 
 --[[
 --	LSP Server Enable
@@ -54,7 +51,6 @@ end
 for _, server in ipairs(servers) do
 	vim.lsp.enable(server)
 end
-
 
 --[[
 --	LSP Server Keymap
@@ -67,7 +63,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 		if client:supports_method("textDocument/completion") then
-			vim.lsp.completion.enable(true, client.id, ev.buf, {autotrigger = false})
+			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = false })
 		end
 	end,
 })

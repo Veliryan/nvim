@@ -11,8 +11,24 @@ require("mason").setup()
 
 -- Formatters per filetype
 local formatters_by_ft = {
+	bash = { "beautysh" },
+	sh = { "beautysh" },
+	zsh = { "beautysh" },
+	csh = { "beautysh" },
+	ksh = { "beautysh" },
 	lua = { "stylua" },
+	luau = { "stylua" },
 	python = { "black" },
+	c = { "clang-format" },
+	cpp = { "clang-format" },
+	cs = { "clang-format" },
+	java = { "clang-format" },
+	javascript = { "clang-format" },
+	json = { "clang-format" },
+	cmake = { "cmakelang" },
+	make = { "mbake" },
+	toml = { "taplo" },
+	yaml = { "yamlfmt" },
 }
 
 -- Collect all formatters for Mason
