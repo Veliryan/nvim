@@ -16,11 +16,13 @@ vim.keymap.set("n", "<c-r>", "<cmd>restart<cr>")
 --[[
 --	Keymap Copying
 --]]
-vim.keymap.set("n", "<leader>y", '"+y', {desc="Copy to Clipboard"})
-vim.api.nvim_create_autocmd('TextYankPost', {
-	desc = 'Highlight when yanking (copying) text',
-	group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-	callback = function() vim.hl.on_yank() end,
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Copy to Clipboard" })
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+	callback = function()
+		vim.hl.on_yank()
+	end,
 })
 
 --[[
@@ -30,7 +32,6 @@ vim.keymap.set("n", "<s-h>", "0")
 vim.keymap.set("n", "<s-j>", "<c-d>")
 vim.keymap.set("n", "<s-k>", "<c-u>")
 vim.keymap.set("n", "<s-l>", "$")
-
 
 --[[
 --	Keymap Splits
