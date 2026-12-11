@@ -19,17 +19,9 @@ vim.cmd[[colorscheme rose-pine-moon]]
 -- == == == ==
 
 -- Load Configuration Files
--- -- Plugin Free
 require('autocmd')
 require('settings')
 require('keybinds')
--- ==
 
--- -- Plugins, Basic
-
--- ==
-
--- -- Plugins, Advanced
-
--- == 
+require('general-plugins')
 -- == == == ==
