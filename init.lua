@@ -9,19 +9,22 @@ vim.loader.enable()
 -- == == == ==
 
 -- Prerequisits
-vim.g.mapleader = ' '
-require('functions')
+vim.g.mapleader = " "
+require("functions")
 -- == == == ==
 
 -- Colorschemes
-vim.pack.add { gh 'folke/tokyonight.nvim', gh 'catppuccin/nvim', gh 'rebelot/kanagawa.nvim', gh 'rose-pine/neovim' }
-vim.cmd[[colorscheme rose-pine-moon]]
+vim.pack.add({ gh("folke/tokyonight.nvim"), gh("catppuccin/nvim"), gh("rebelot/kanagawa.nvim"), gh("rose-pine/neovim") })
+vim.cmd([[colorscheme rose-pine-moon]])
 -- == == == ==
 
 -- Load Configuration Files
-require('autocmd')
-require('settings')
-require('keybinds')
+require("autocmd")
+require("settings")
+require("keybinds")
 
-require('general-plugins')
+require("general-plugins")
+
+require("lsp-config")
+require("completion")
 -- == == == ==
