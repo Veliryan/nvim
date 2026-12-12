@@ -24,7 +24,4 @@ require("settings")
 require("keybinds")
 
 require("general-plugins")
-
-require("lsp-config")
-require("completion")
 -- == == == ==
