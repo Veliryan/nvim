@@ -3,6 +3,7 @@
 --[[
 --	There is no autoinstall for the lsp servers.
 --	Simple comment those you don't have or don't want to use under 'lsp configs'
+--    and uncomment those that you wish to use...
 --]]
 
 -- easy check
@@ -19,10 +20,10 @@ vim.keymap.set("i", "<c-j>", "<c-n>")
 vim.keymap.set("i", "<c-k>", "<c-p>")
 vim.keymap.set("i", "<c-l>", "<c-y>")
 
--- lsp configs
-require("lspconfigs.clangd") -- C / C++
+-- lsp configs (uncomment those which you whish to use)
+-- require("lspconfigs.clangd") -- C / C++
 -- require("lspconfigs.lua") -- Lua
-require("lspconfigs.sh") -- sh / bash / zsh / fish
+-- require("lspconfigs.sh") -- sh / bash / zsh / fish
 -- require("lspconfigs.ts") -- Javascript / Typescript
 -- require("lspconfigs.rs") -- rust
-require("lspconfigs.zig") -- zig
+--require("lspconfigs.zig") -- zig
