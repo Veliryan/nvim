@@ -47,5 +47,20 @@ vim.pack.add {
 	-- surround.lua
 	gh "nvim-mini/mini.surround",
 	gh "nvim-mini/mini.pairs",
+
+	-- documentations.lua 
+	-- -- todo-comment
+	gh "folke/todo-comments.nvim",
+	-- -- -- dependencies
+	gh "nvim-lua/plenary.nvim",
+
+	-- -- render-markdown
+	gh "meanderingprogrammer/render-markdown.nvim",
+	-- -- -- dependencies
+	gh "nvim-mini/mini.icons",
+	gh "nvim-tree/nvim-web-devicons",
+	-- -- -- TreeSitter Parser for md, html, latex and yaml
+	
+
 }
 

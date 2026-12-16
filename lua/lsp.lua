@@ -26,4 +26,4 @@ vim.keymap.set("i", "<c-l>", "<c-y>")
 -- require("lspconfigs.sh") -- sh / bash / zsh / fish
 -- require("lspconfigs.ts") -- Javascript / Typescript
 -- require("lspconfigs.rs") -- rust
---require("lspconfigs.zig") -- zig
+-- require("lspconfigs.zig") -- zig
