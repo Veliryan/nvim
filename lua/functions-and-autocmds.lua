@@ -41,3 +41,15 @@ vim.api.nvim_create_autocmd('PackChanged', {
 		end
 	end,
 })
+
+-- Get Project root
+function get_project_root()
+    local markers = { ".git" } -- markers for the project root
+
+    local path = vim.api.nvim_buf_get_name(0)
+    local current_dir = vim.fn.fnamemodify(path, ":h")
+
+    local root = vim.fs.root(current_dir, markers)
+
+    return root or current_dir
+end
