@@ -1,0 +1,5 @@
+-- Veliryan's Neovim Config (FULL)
+require("config.lazy")
+require("config.settings")
+require("config.keymaps")
+require("config.diagnostics")
