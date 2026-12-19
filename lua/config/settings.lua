@@ -25,4 +25,4 @@ vim.o.undofile = true
 vim.o.signcolumn = "yes"
 vim.o.confirm = true
 
-vim.cmd("colorscheme cyberdream")
+vim.cmd("colorscheme moonfly")
