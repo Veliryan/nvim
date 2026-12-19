@@ -11,33 +11,43 @@ return {
 			},
 		},
 	},
+
+	{
+		"mason-org/mason-lspconfig.nvim",
+		dependencies = {
+			"mason-org/mason.nvim",
+			"neovim/nvim-lspconfig",
+		},
+		opts = {
+			ensure_installed = {
+				"lua_ls",
+				"bashls",
+				"clangd",
+				"html",
+				"htmx",
+				"ts_ls",
+				"eslint",
+				"cssls",
+				"jsonls",
+				"gopls",
+			},
+			automatic_enable = false,
+		},
+	},
+
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		dependencies = {
-			"mason-org/mason-lspconfig.nvim",
-			"jay-babu/mason-null-ls.nvim",
-			"jay-babu/mason-nvim-dap.nvim",
+			"mason-org/mason.nvim",
 		},
-		config = function()
-			require("mason-lspconfig").setup()
-			require("mason-tool-installer").setup({
-				ensure_installed = {
-					"lua_ls",
-					"stylua",
-					"bashls",
-					"beautysh",
-					"clangd",
-					"clang-format",
-					"html",
-					"htmx",
-					"prettier",
-					"ts_ls",
-					"tsc",
-					"ts-standard",
-					"gopls",
-					"crlfmt",
-				},
-			})
-		end,
+		opts = {
+			ensure_installed = {
+				"stylua",
+				"beautysh",
+				"clang-format",
+				"prettier",
+				"crlfmt",
+			},
+		},
 	},
 }

@@ -5,36 +5,36 @@ return {
 			require("conform").setup({
 				formatters_by_ft = {
 					lua = { "stylua" },
+
 					sh = { "beautysh" },
 					bash = { "beautysh" },
 					zsh = { "beautysh" },
+
 					c = { "clang-format" },
 					cpp = { "clang-format" },
-					cs = { "clang-format" },
-					json = { "clang-format" },
-					java = { "clang-format" },
-					javascript = { "clang-format" },
-					angular = { "prettier" },
-					css = { "prettier" },
-					flow = { "prettier" },
-					graphql = { "prettier" },
-					html = { "prettier" },
-					jsx = { "prettier" },
-					less = { "prettier" },
-					markdown = { "prettier" },
-					scss = { "prettier" },
-					vue = { "prettier" },
-					yaml = { "prettier" },
-					typescript = { "ts-standard" },
-					go = { "crlfmt" },
-				},
-			})
 
-			vim.api.nvim_create_autocmd("BufWritePre", {
-				pattern = "*",
-				callback = function(args)
-					require("conform").format({ bufnr = args.buf })
-				end,
+					javascript = { "prettier" },
+					javascriptreact = { "prettier" },
+					typescript = { "prettier" },
+					typescriptreact = { "prettier" },
+					html = { "prettier" },
+					css = { "prettier" },
+					scss = { "prettier" },
+					less = { "prettier" },
+					json = { "prettier" },
+					markdown = { "prettier" },
+					yaml = { "prettier" },
+					graphql = { "prettier" },
+					vue = { "prettier" },
+					angular = { "prettier" },
+
+					go = { "gofmt" },
+				},
+
+				format_on_save = {
+					timeout_ms = 500,
+					lsp_format = "fallback",
+				},
 			})
 		end,
 	},

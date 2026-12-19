@@ -62,11 +62,13 @@ return {
 				"lua_ls",
 				"bashls",
 				"clangd",
+				"gopls",
 				"html",
+				"cssls",
 				"htmx",
 				"ts_ls",
-				"tsc",
-				"gopls",
+				"eslint",
+				"jsonls",
 			}
 
 			for _, server in ipairs(lsp_servers) do
